@@ -1,0 +1,29 @@
+{
+  "name": "next-steps-zh",
+  "version": "1.0.0",
+  "description": "每次回答完，在輸入框上方列出 2～3 個下一步（繁體中文）。輸入框空著時按 1～3 放入一條、0 全部照做；全螢幕模式可用滑鼠點。改自 hamzafer/next-steps（MIT）。",
+  "author": {
+    "name": "butyroger",
+    "url": "https://github.com/butyroger"
+  },
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "language": {
+      "type": "string",
+      "title": "語言",
+      "default": "",
+      "description": "建議用哪種語言寫，空白＝繁體中文（台灣）。例如 English、日本語。"
+    },
+    "layout": {
+      "type": "string",
+      "title": "排版",
+      "default": "rows",
+      "options": [
+        "rows",
+        "auto"
+      ],
+      "description": "rows：一條一列，每條可點（預設）。auto：放得下就擠成一行（那一行不能點，用數字鍵）。"
+    }
+  },
+  "license": "MIT"
+}

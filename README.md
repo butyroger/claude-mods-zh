@@ -1,0 +1,47 @@
+# claude-mods-zh
+
+繁體中文介面的 Claude Code 外掛（mods）。
+
+## 安裝
+
+```bash
+claude plugin marketplace add butyroger/claude-mods-zh
+claude plugin install draft-copy@claude-mods-zh
+claude plugin install next-steps-zh@claude-mods-zh
+```
+
+裝完重開 Claude Code。建議開全螢幕模式（`/tui fullscreen`），按鈕才點得到；一般模式下終端機會自己處理滑鼠點擊。
+
+## draft-copy：草稿複製按鈕
+
+從終端機直接選取複製，常常會帶到畫面上的 `│` 邊框，長句子也會被折行切斷。這個外掛在回答裡的**引用草稿**（`>` 開頭的連續行）和 **code block** 下方加一個「⧉ 複製」按鈕，複製的是原文：
+
+- 引用草稿：去掉 `>` 前綴和 `**粗體**` 記號，適合直接貼到 LINE、微信、Email。
+- code block：原樣複製。
+- 表格、清單、一般段落不放按鈕。
+
+一般模式（非全螢幕）點不到按鈕時：
+
+- 輸入框上方的複製列：輸入框空著時按 `1`～`9` 複製對應那段。
+- `/cp` 列出最近一次有草稿的回答裡的段落，`/cp 2` 複製第 2 段。
+
+複製走 Claude Code 內建的剪貼簿（透過 ssh 連到遠端時用 OSC 52 送回本機），失敗才改用 `pbcopy`。
+
+## next-steps-zh：下一步
+
+每次回答完，在輸入框上方列出 2～3 個可能的下一步（用 Haiku 產生，預設繁體中文）。
+
+- 輸入框空著時按 `1`～`3`：放入那一條。
+- 按 `0`（或點「全部照做」）：全部放入，變成「以下全部照做：1. … 2. … 3. …」。
+- 全螢幕模式可以直接用滑鼠點。
+- 都只是草稿，按 Enter 才送出，送出前可以修改。
+- 不想照做就直接打字，送出後建議自動收起，所以沒有「略過」。
+
+設定（`/plugin` 裡改）：
+
+- `language`：建議用的語言，空白＝繁體中文（台灣）。
+- `layout`：`rows` 一條一列、每條可點（預設）；`auto` 放得下就擠成一行。
+
+## 授權與出處
+
+MIT。next-steps-zh 改自 Hamza Zafar 的 [next-steps](https://github.com/hamzafer/claude-code-mods)（MIT）；draft-copy 的複製列與按鈕做法參考 Yash Gadodia 的 [copy-band](https://github.com/yash-gadodia/claude-mods)（MIT）。
