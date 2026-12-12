@@ -42,6 +42,20 @@ claude plugin install next-steps-zh@claude-mods-zh
 - `language`：建議用的語言，空白＝繁體中文（台灣）。
 - `layout`：`rows` 一條一列、每條可點（預設）；`auto` 放得下就擠成一行。
 
+## Codex 也能用
+
+Codex 不跑 Claude Code 的 TSX mod，所以兩個外掛另外附了 Codex 版（`.codex-plugin/plugin.json` ＋ `codex/hook.py`，用 Stop／UserPromptSubmit hooks），功能相同、操作改成打字：
+
+```bash
+codex plugin marketplace add butyroger/claude-mods-zh
+codex plugin add draft-copy@claude-mods-zh
+codex plugin add next-steps-zh@claude-mods-zh
+```
+
+- draft-copy：回答完列出草稿清單，輸入 `cp 2` 複製第 2 段（不會送給模型），只打 `cp` 再列一次。
+- next-steps-zh：回答完列出下一步，只輸入 `1`～`3` 照做一條、`0` 全部照做。用 `claude -p --model haiku` 產生，沒裝 Claude Code 就安靜略過；語言用環境變數 `NEXT_STEPS_LANGUAGE` 改。
+- 需要 `python3`（3.9 以上）。第一次啟動 Codex 會問要不要信任新的 hooks。
+
 ## 授權與出處
 
 MIT。next-steps-zh 改自 Hamza Zafar 的 [next-steps](https://github.com/hamzafer/claude-code-mods)（MIT）；draft-copy 的複製列與按鈕做法參考 Yash Gadodia 的 [copy-band](https://github.com/yash-gadodia/claude-mods)（MIT）。

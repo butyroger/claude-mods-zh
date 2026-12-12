@@ -1,0 +1,13 @@
+{
+  "name": "draft-copy",
+  "version": "1.1.0",
+  "description": "Codex 版：回答裡的引用草稿（> 開頭）與 code block 存成清單，輸入 cp 編號複製原文（不帶 │、不亂斷行、去粗體）。",
+  "author": { "name": "butyroger", "url": "https://github.com/butyroger" },
+  "license": "MIT",
+  "hooks": {
+    "hooks": {
+      "Stop": [ { "hooks": [ { "type": "command", "command": "python3 \"${PLUGIN_ROOT}/codex/hook.py\" stop", "timeout": 10, "statusMessage": "整理草稿" } ] } ],
+      "UserPromptSubmit": [ { "hooks": [ { "type": "command", "command": "python3 \"${PLUGIN_ROOT}/codex/hook.py\" prompt", "timeout": 10 } ] } ]
+    }
+  }
+}
