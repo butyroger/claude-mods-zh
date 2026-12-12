@@ -52,7 +52,7 @@ codex plugin add draft-copy@claude-mods-zh
 codex plugin add next-steps-zh@claude-mods-zh
 ```
 
-- draft-copy：回答完列出草稿清單，輸入 `cp 2` 複製第 2 段（不會送給模型），只打 `cp` 再列一次。
+- draft-copy：回答完列出草稿清單，輸入 `cp 2` 複製第 2 段（不會送給模型），只打 `cp` 再列一次。透過 ssh 時用 OSC 52 送回本機剪貼簿。
 - next-steps-zh：回答完列出下一步，只輸入 `1`～`3` 照做一條、`0` 全部照做。用 `claude -p --model haiku` 產生，沒裝 Claude Code 就安靜略過；語言用環境變數 `NEXT_STEPS_LANGUAGE` 改。
 - 需要 `python3`（3.9 以上）。第一次啟動 Codex 會問要不要信任新的 hooks。
 

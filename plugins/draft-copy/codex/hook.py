@@ -84,7 +84,24 @@ def listing(blocks: list[str]) -> str:
     return "複製草稿（輸入 cp 編號）：\n" + "\n".join(rows)
 
 
+def osc52(text: str) -> bool:
+    # 透過 ssh 時沒有本機剪貼簿：用 OSC 52 讓終端機（iTerm2 等）放進本機剪貼簿
+    import base64
+    seq = "\033]52;c;" + base64.b64encode(text.encode()).decode() + "\a"
+    if os.environ.get("TMUX"):
+        seq = "\033Ptmux;" + seq.replace("\033", "\033\033") + "\033\\"
+    try:
+        with open("/dev/tty", "w") as tty:
+            tty.write(seq)
+        return True
+    except Exception:
+        return False
+
+
 def copy(text: str) -> bool:
+    if os.environ.get("SSH_CONNECTION") or os.environ.get("SSH_TTY"):
+        if osc52(text):
+            return True
     for cmd in (["pbcopy"], ["wl-copy"], ["xclip", "-selection", "clipboard"], ["xsel", "-b", "-i"]):
         if shutil.which(cmd[0]):
             try:
@@ -92,7 +109,7 @@ def copy(text: str) -> bool:
                 return True
             except Exception:
                 pass
-    return False
+    return osc52(text)
 
 
 def on_stop(data: dict) -> dict:

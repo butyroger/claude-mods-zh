@@ -1,6 +1,6 @@
 {
   "name": "draft-copy",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "回答裡的引用草稿（> 開頭）與 code block 加上「複製」按鈕，複製原文：不帶終端機的 │ 邊框、不亂斷行、去掉粗體記號。全螢幕模式可點，一般模式用輸入框上方的複製列按數字鍵，或 /cp。",
   "author": { "name": "butyroger", "url": "https://github.com/butyroger" },
   "license": "MIT"

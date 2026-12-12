@@ -11,7 +11,7 @@
     {
       "name": "draft-copy",
       "description": "草稿與 code block 的複製按鈕，複製原文不帶 │、不亂斷行",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "source": "./plugins/draft-copy"
     },
     {
