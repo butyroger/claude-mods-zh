@@ -1,6 +1,6 @@
 {
   "name": "draft-copy",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Codex 版：回答裡的引用草稿（> 開頭）與 code block 存成清單，輸入 cp 編號複製原文（不帶 │、不亂斷行、去粗體）。",
   "author": { "name": "butyroger", "url": "https://github.com/butyroger" },
   "license": "MIT",

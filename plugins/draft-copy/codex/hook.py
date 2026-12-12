@@ -90,12 +90,33 @@ def osc52(text: str) -> bool:
     seq = "\033]52;c;" + base64.b64encode(text.encode()).decode() + "\a"
     if os.environ.get("TMUX"):
         seq = "\033Ptmux;" + seq.replace("\033", "\033\033") + "\033\\"
-    try:
-        with open("/dev/tty", "w") as tty:
-            tty.write(seq)
-        return True
-    except Exception:
-        return False
+    for dev in tty_candidates():
+        try:
+            with open(dev, "w") as tty:
+                tty.write(seq)
+            return True
+        except Exception:
+            continue
+    return False
+
+
+def tty_candidates() -> list[str]:
+    # hook 通常沒有控制終端機：沿著父行程往上找 Codex 所在的終端機
+    out = ["/dev/tty"]
+    pid = os.getppid()
+    for _ in range(8):
+        try:
+            r = subprocess.run(["ps", "-o", "ppid=,tty=", "-p", str(pid)], capture_output=True, text=True, timeout=3)
+            ppid, tty = (r.stdout.split() + ["", ""])[:2]
+        except Exception:
+            break
+        if tty and tty not in ("?", "??", "-"):
+            out.append(tty if tty.startswith("/dev/") else "/dev/" + tty)
+            break
+        if not ppid.isdigit() or int(ppid) <= 1:
+            break
+        pid = int(ppid)
+    return out
 
 
 def copy(text: str) -> bool:
