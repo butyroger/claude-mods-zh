@@ -143,6 +143,8 @@ def on_stop(data: dict) -> dict:
 def on_prompt(data: dict) -> dict:
     session = data.get("session_id", "")
     prompt = (data.get("prompt") or "").strip()
+    if re.fullmatch(r"/?cp\s*\d*", prompt, re.I):  # draft-copy 的複製指令，不送給模型，建議留著
+        return {}
     st = load(session)
     items = st.get("items") or []
     fresh = items and time.time() - st.get("at", 0) < STALE_SEC
