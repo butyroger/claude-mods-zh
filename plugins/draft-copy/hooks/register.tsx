@@ -113,11 +113,14 @@ export const register: Register = (on) => {
   on('session.start', async ($, e, next) => {
     const r = await next(e)
     // 重新載入時模組變數會清空，從 store 讀回上一則回答的清單
-    const saved = await $.store.get(STORE_KEY).catch(() => undefined)
-    if (Array.isArray(saved)) {
-      blocks = saved.filter((b): b is Block => typeof (b as Block)?.text === 'string')
-      if (blocks.length) $.ui.invalidate('ui.render')
+    // 只讀回同一個 session 存的；新開的 session 不帶舊草稿
+    const saved = (await $.store.get(STORE_KEY).catch(() => undefined)) as { sid?: string; blocks?: unknown } | undefined
+    const sid = await Promise.resolve($.session.id()).catch(() => undefined)
+    blocks = []
+    if (saved && sid && saved.sid === sid && Array.isArray(saved.blocks)) {
+      blocks = saved.blocks.filter((b): b is Block => typeof (b as Block)?.text === 'string')
     }
+    $.ui.invalidate('ui.render')
     await $.command
       .register({ name: 'cp', description: '複製最近一次回答的草稿：/cp 列出，/cp 2 複製第 2 段（draft-copy）', argumentHint: '[n]', immediate: true })
       .catch((err) => $.ui.log(`draft-copy: /cp not registered: ${err}`))
@@ -138,10 +141,11 @@ export const register: Register = (on) => {
     const r = await next(e)
     if (e.agentId) return r // 子代理的回合不會顯示給使用者
     const found = blocksOf(e.answer).slice(0, MAX)
-    // 沒有草稿的回答不清空：保留最近一次的草稿，直到出現新的
-    if (found.length) {
+    // 只列最近一則回答的草稿；回答沒有草稿就收起複製列（舊的用 /cp 也拿不到了）
+    if (found.length || blocks.length) {
       blocks = found
-      await $.store.set(STORE_KEY, found).catch(() => undefined)
+      const sid = await Promise.resolve($.session.id()).catch(() => undefined)
+      await $.store.set(STORE_KEY, { sid, blocks: found }).catch(() => undefined)
       $.ui.invalidate('ui.render')
     }
     return r
