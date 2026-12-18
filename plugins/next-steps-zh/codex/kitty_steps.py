@@ -24,6 +24,8 @@ def draft(key, screen, directory):
     text = "\n".join(str(screen.line(i)) for i in range(max(0, cursor.y - 16), cursor.y))
     if "下一步（" not in text:
         return
+    # Codex can draw a horizontal rule directly above the composer.
+    text = re.sub(r"(?:^|\n)[ ─━]+\s*\Z", "", text)
     menu = re.sub(r"[\s│└]+", "", text.rsplit("下一步（", 1)[1])
     states = sorted(directory.glob("*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
     for path in states[:32]:

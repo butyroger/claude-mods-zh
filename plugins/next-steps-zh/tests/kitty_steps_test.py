@@ -17,6 +17,13 @@ with tempfile.TemporaryDirectory() as d:
     (folder / 'writing.json').write_text('{')
     assert [draft(str(i), screen, folder) for i in (1, 2, 3)] == items
     assert draft('0', screen, folder) == '以下全部照做：1  甲　2  乙　3  丙'
+    rows.insert(-1, '─' * 80)
+    screen.cursor.y += 1
+    assert [draft(str(i), screen, folder) for i in (1, 2, 3)] == items
+    assert draft('0', screen, folder) == '以下全部照做：1  甲　2  乙　3  丙'
+    rows[-2] = '另一則訊息'
+    assert draft('1', screen, folder) is None
+    rows[-2] = '─' * 80
     screen.cursor.x = 3
     rows[-1] = '› 1'
     assert draft('1', screen, folder) is None
