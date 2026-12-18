@@ -58,13 +58,14 @@ codex plugin add next-steps-zh@claude-mods-zh
 
 ### Codex 在 kitty 裡預覽下一步
 
-安裝 next-steps-zh 後，把 `plugins/next-steps-zh/codex/kitty_steps.py` 複製到 `~/.config/kitty/`，再將以下四行加到 `kitty.conf` 並重新載入設定。
+安裝 next-steps-zh 後，把 `plugins/next-steps-zh/codex/kitty_steps.py` 複製到 `~/.config/kitty/`，再將以下設定加到 `kitty.conf` 並重新載入設定。
 
 ```conf
 map 0 kitten kitty_steps.py 0
 map 1 kitten kitty_steps.py 1
 map 2 kitten kitty_steps.py 2
 map 3 kitten kitty_steps.py 3
+map kp_0 kitten kitty_steps.py kp_0
 ```
 
 當前景是 Codex、輸入框空白、畫面上的建議符合最近六小時內的外掛紀錄時，數字會填入可編輯的草稿。按 0 填入全部，按 Enter 才送出。沒有符合的建議時照常輸入數字。其他終端機仍可用原本的數字送出方式。

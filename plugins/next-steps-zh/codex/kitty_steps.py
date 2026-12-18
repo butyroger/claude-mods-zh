@@ -15,7 +15,8 @@ def main(args):
 def draft(key, screen, directory):
     cursor = screen.cursor
     line = str(screen.line(cursor.y))
-    if not re.fullmatch(r"\s*› ", line[:cursor.x]):
+    # Kitty omits undrawn trailing cells when Codex positions the cursor with an escape.
+    if not re.fullmatch(r"\s*› ", line[:cursor.x].ljust(cursor.x)):
         return
     # A dim placeholder is allowed, but never replace or prepend to existing input.
     if line[cursor.x:].strip() and not screen.line(cursor.y).cursor_from(cursor.x).dim:
@@ -65,7 +66,7 @@ def handle_result(args, answer, target_window_id, boss):
         if (window.screen.cursor.x in (2, 3, 4) and
                 os.path.basename(window.child.get_foreground_exe() or "") == "codex"):
             home = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex"))
-            message = draft(key, window.screen, home / "plugins/data/next-steps-zh-claude-mods-zh")
+            message = draft(key.removeprefix("kp_"), window.screen, home / "plugins/data/next-steps-zh-claude-mods-zh")
     except (ValueError, OSError, KeyError, TypeError, AttributeError):
         pass
     if message:
